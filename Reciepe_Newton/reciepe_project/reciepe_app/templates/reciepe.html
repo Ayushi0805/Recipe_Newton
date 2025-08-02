@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block start %}
+<h1>Reciepes Page</h1>
+<div class="container mt-5">
+<form class="col-6 mx-auto card p-3 shadow-lg" method="post" enctype="multipart/form-data">
+   {% csrf_token %}
+   {% comment %} to provide security because it ensures that data is provide from valid form {% endcomment %}
+    <h2>Add Reciepe</h2>
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Reciepe Name</label>
+    <input name="reciepe_name" required type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Reciepe Description</label>
+    <textarea class="form-control" name="reciepe_description" required></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Reciepe Image</label>
+    <input name="reciepe_image" type="file" class="form-control"/>
+  </div>
+  <button type="submit" class="btn btn-success">Add Reciepe</button>
+</form>
+
+{% comment %} {{reciepes}} {% endcomment %}
+
+<div class="mt-5">
+    <div class="mx-auto col-6">
+        <div class="mb-3">
+            <form action="">
+    <label for="exampleInputEmail1" class="form-label">Search Reciepe</label>
+    <input name="search" type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+     <button class="btn btn-primary mt-5">Search</button>
+     </form>
+</div>
+    </div>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">id</th>
+      <th scope="col">Reciepe Name</th>
+      <th scope="col">Reciepe Description</th>
+      <th scope="col">Reciepe Image</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+      {% for reciepe in reciepes %}
+    <tr>
+      <th scope="row">{{forloop.counter}}</th>
+      <td>{{reciepe.reciepe_name}}</td>
+      <td>{{reciepe.reciepe_description}}</td>
+      <td><img src="/media/{{reciepe.reciepe_image}}" style="height: 100px"></td>
+      <td><a class="btn btn-danger" href="/delete_reciepe/{{reciepe.id}}/">Delete</a></td>
+      <td><a class="btn btn-primary" href="/update_reciepe/{{reciepe.id}}/">Update</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

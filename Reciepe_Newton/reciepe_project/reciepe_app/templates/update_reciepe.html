@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block start %}
+<h1>Reciepes Page</h1>
+<div class="container mt-5">
+<form class="col-6 mx-auto card p-3 shadow-lg" method="post" enctype="multipart/form-data">
+   {% csrf_token %}
+   {% comment %} to provide security because it ensures that data is provide from valid form {% endcomment %}
+    <h2>Update Reciepe</h2>
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Reciepe Name</label>
+    <input name="reciepe_name" values="{{reciepe.reciepe_name}} "required type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+  </div>    
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Reciepe Description</label>
+    <textarea class="form-control" name="reciepe_description" values="" required>{{reciepe.reciepe_description}}</textarea>
+  </div>
+
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Reciepe Image</label>
+    <input name="reciepe_image" type="file" class="form-control"/>
+  </div>
+  <button type="submit" class="btn btn-success">Update Reciepe</button>
+</form>
+
+
+
+
+</div>
+{% endblock %}
